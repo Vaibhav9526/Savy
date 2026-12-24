@@ -87,13 +87,10 @@ None of them can delete a saved tab. `savy_save` accepts public web links only, 
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Page you save] --> B[Extension]
-  B -- native messaging --> C[Helper]
-  C --> D[("~/.savy")]
-  E[Claude, Codex, other MCP clients] <--> F[MCP server]
-  F <--> D
+```text
+page you save  ->  extension  ->  helper  ->  ~/.savy
+                                                 |
+your chat     <->  MCP server  <-----------------+
 ```
 
 - `extension/` reads the page and shows the library.
