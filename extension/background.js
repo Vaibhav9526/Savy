@@ -22,14 +22,14 @@ async function toast(tabId, title, detail) {
       document.getElementById('savy-toast')?.remove();
       const host = document.createElement('div'); host.id = 'savy-toast';
       host.style.cssText = 'all:initial;position:fixed;z-index:2147483647;top:16px;right:16px';
-      const root = host.attachShadow({ mode: 'closed' }), css = new CSSStyleSheet();
-      css.replaceSync(`div{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;background:#5db7ff;color:#0d0d0f;font:14px/1.4 ui-monospace,Menlo,monospace;max-width:340px}
-        img{width:44px;height:44px;flex:none}b,span{display:block}span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-        @media(prefers-reduced-motion:no-preference){div{animation:i .28s cubic-bezier(.2,.8,.3,1)}@keyframes i{from{transform:translateY(-20px);opacity:0}}}`);
-      root.adoptedStyleSheets = [css];
-      const el = (t, props) => Object.assign(document.createElement(t), props);
-      const box = el('div', { role: 'status' }), text = el('section', {}), pic = el('img', { alt: '', onerror() { this.remove(); } });
-      pic.src = icon; text.append(el('b', { textContent: title }), el('span', { textContent: detail }));
+      // Inline styles, because Firefox does not let extensions share style sheets with a page.
+      const root = host.attachShadow({ mode: 'closed' });
+      const el = (t, css, props) => { const e = Object.assign(document.createElement(t), props); e.style.cssText = css; return e; };
+      const box = el('div', 'display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;background:#5db7ff;color:#0d0d0f;font:14px/1.4 ui-monospace,Menlo,monospace;max-width:340px;box-sizing:border-box', { role: 'status' });
+      const text = el('section', 'min-width:0', {}), pic = el('img', 'width:44px;height:44px;flex:none', { alt: '', onerror() { this.remove(); } });
+      pic.src = icon;
+      text.append(el('b', 'display:block', { textContent: title }), el('span', 'overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical', { textContent: detail }));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) box.animate([{ transform: 'translateY(-20px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.2,.8,.3,1)' });
       box.append(pic, text); root.append(box); document.documentElement.append(host);
       setTimeout(() => host.remove(), 3200);
     },
@@ -66,7 +66,7 @@ async function quickSave(close, extra) {
   const { results: [r], closed } = await saveMany([tab], { close, ...extra });
   if (closed) return;
   if (r.error) return toast(tab.id, 'Could not save this tab', r.error);
-  if (r.queued) return toast(tab.id, 'Waiting for setup', 'Kept in Chrome for now. Open Savy to finish setup.');
+  if (r.queued) return toast(tab.id, 'Waiting for setup', 'Kept in your browser for now. Open Savy to finish setup.');
   if (r.partial) return toast(tab.id, 'Link saved', 'This page does not let extensions read it.');
   toast(tab.id, r.existed ? 'Copy refreshed' : `Saved to ${r.save.category}`, r.save.title);
 }
@@ -183,9 +183,12 @@ chrome.contextMenus.onClicked.addListener(info => {
 chrome.commands.onCommand.addListener(c => c === 'open-library' ? openLibrary() : quickSave(c === 'save-close'));
 
 const xml = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`).replace(/[\u0000-\u001f]/g, ' ');
-chrome.omnibox.setDefaultSuggestion({ description: 'Search your saved tabs for “%s”' });
+// Chrome reads suggestions as markup, Firefox shows them as they are.
+const firefox = 'getBrowserInfo' in chrome.runtime;
+const hint = s => firefox ? `${s.title} · ${s.domain || ''}` : `${xml(s.title)} <dim>${xml(s.domain || '')}</dim>`;
+chrome.omnibox.setDefaultSuggestion({ description: firefox ? 'Search your saved tabs' : 'Search your saved tabs for “%s”' });
 chrome.omnibox.onInputChanged.addListener(async (text, suggest) => {
-  try { suggest((await call('search', { query: text, limit: 6 })).items.map(s => ({ content: s.url, description: `${xml(s.title)} <dim>${xml(s.domain || '')}</dim>` }))); } catch { suggest([]); }
+  try { suggest((await call('search', { query: text, limit: 6 })).items.map(s => ({ content: s.url, description: hint(s) }))); } catch { suggest([]); }
 });
 chrome.omnibox.onInputEntered.addListener((text, where) => {
   const url = /^(https?|file):/.test(text) ? text : `${LIBRARY}#q=${encodeURIComponent(text)}`;

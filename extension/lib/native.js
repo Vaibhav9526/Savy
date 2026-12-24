@@ -22,7 +22,7 @@ function connect() {
     if (m.part === m.of - 1) { parts.delete(m.id); new Blob(p).text().then(t => settle(m.id, JSON.parse(t))); }
   });
   port.onDisconnect.addListener(() => {
-    const err = new Error(chrome.runtime.lastError?.message || 'The Savy helper stopped');
+    const err = new Error(chrome.runtime.lastError?.message || mine.error?.message || 'The Savy helper stopped');
     err.offline = true;
     if (port === mine) port = null;
     for (const w of waiting.values()) { clearTimeout(w.timer); w.reject(err); }

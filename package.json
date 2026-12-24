@@ -1,12 +1,36 @@
 {
-  "name": "savy",
-  "version": "1.0.0",
-  "private": true,
+  "name": "savy-mcp",
+  "version": "1.2.0",
   "description": "Save tabs with everything in them. Search them, or chat with them over MCP.",
   "type": "module",
-  "engines": { "node": ">=22.16" },
+  "bin": {
+    "savy-mcp": "install.js"
+  },
+  "files": [
+    "install.js",
+    "clients.js",
+    "extension-id.json",
+    "server",
+    "extension"
+  ],
+  "engines": {
+    "node": ">=22.16"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vaibhav9526/Savy.git"
+  },
+  "homepage": "https://vaibhav9526.github.io/Savy/",
+  "keywords": [
+    "mcp",
+    "tabs",
+    "bookmarks",
+    "claude",
+    "browser-extension"
+  ],
   "scripts": {
     "setup": "node install.js",
+    "firefox": "node build-firefox.js",
     "test": "node --test test/*.test.js"
   }
 }

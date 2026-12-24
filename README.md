@@ -9,16 +9,16 @@ Savy is a browser extension that saves the whole page, not just its address. It 
 You need Node 22.16 or newer, macOS or Linux, and Chrome, Edge, Brave, Arc, Vivaldi or Chromium.
 
 ```sh
-git clone https://github.com/Vaibhav9526/Savy.git
-cd Savy
-node install.js --claude   # or --codex, or both
+npx savy-mcp
 ```
+
+It sets up Savy and connects the AI apps it finds: Claude Code, Claude Desktop, Codex, Cursor, Windsurf, VS Code and Gemini CLI. It keeps a backup of any settings file it changes. To pick apps yourself, name them, such as `npx savy-mcp --claude --cursor`. For any other MCP app, paste in the settings it prints.
 
 Then load the extension:
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Choose **Load unpacked** and pick the `extension` folder.
-3. Restart your chat once so it finds Savy.
+2. Choose **Load unpacked** and pick the folder the command printed. On a Mac, press `Cmd+Shift+G` in the file picker to paste it.
+3. Restart your AI app once so it finds Savy.
 
 No API key, no account, nothing to host.
 
@@ -110,9 +110,11 @@ Nothing is uploaded when you save or search. When you ask your chat about a page
 ## Working on it
 
 ```sh
+git clone https://github.com/Vaibhav9526/Savy.git && cd Savy
 npm test                      # run the tests
 node install.js               # run again after changing server/
-node install.js --uninstall   # remove the helper, keep your saves
+npm run firefox               # pack the Firefox version into dist/
+npx savy-mcp --uninstall      # disconnect everything, keep your saves
 ```
 
 ## Credits

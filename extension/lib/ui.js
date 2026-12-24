@@ -63,7 +63,8 @@ export async function ask(message) {
   if (r?.error) throw new Error(r.error);
   return r?.ok;
 }
-export const SETUP = 'node install.js --claude';
+export const firefox = 'getBrowserInfo' in chrome.runtime;
+export const SETUP = 'npx savy-mcp';
 
 // ---- colour ----
 const TONES = { Code: '#35d6a4', AI: '#b49bff', Design: '#ff8ac4', Video: '#ff7f70', Learning: '#ffc93c', Travel: '#ff9f45', Food: '#ff9166', Shopping: '#b9e34f', Money: '#62d983', Health: '#4bd9d4', News: '#f7a8a0', Reading: '#8fb4ff', Work: '#e6c65c', Social: '#7fd0ff', Jobs: '#e5a1ff', Other: '#b4c3d3' };

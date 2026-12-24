@@ -1,6 +1,6 @@
 import { call } from './lib/native.js';
 import { settings } from './lib/save.js';
-import { h, icon, ago, when, favicon, picture, later, plural, ask, SETUP, toneOf, mood, still } from './lib/ui.js';
+import { h, icon, ago, when, favicon, picture, later, plural, ask, SETUP, toneOf, mood, still, firefox } from './lib/ui.js';
 
 const $ = id => document.getElementById(id);
 const sheet = $('sheet'), panel = $('panel'), PAGE = 48;
@@ -151,7 +151,7 @@ async function recap(mine) {
 
 // ---- bookmarks ----
 const importBookmarks = guard(async () => {
-  if (!await chrome.permissions.request({ permissions: ['bookmarks'] })) return snack('Savy needs that permission to see your bookmarks.');
+  if (!await chrome.permissions.request({ permissions: ['bookmarks'], ...(firefox && { data_collection: ['bookmarksInfo'] }) })) return snack('Savy needs that permission to see your bookmarks.');
   if (!chrome.bookmarks) return snack('Permission granted. Reload this page, then import again.');
   const groups = [];
   (function walk(nodes, name) {
@@ -310,9 +310,9 @@ async function setup() {
   rest();
   sheet.replaceChildren(h('section.setup', {}, h('h1', {}, 'One command to finish'),
     h('p', {}, 'Savy keeps your library on this computer, not in a cloud account. A small helper writes it to disk, and that same library is what your AI chat reads.'),
-    h('ol', {}, h('li', {}, 'Open a terminal in the savy folder and run this. It also adds Savy to Claude Code. For Codex, use ', h('code', {}, '--codex'), ' instead.', command(SETUP)), h('li', {}, 'Come back here and check the connection.')),
+    h('ol', {}, h('li', {}, 'Install Node 22.16 or newer, then run this in a terminal. It also connects the AI apps on this computer, such as Claude, Codex and Cursor.', command(SETUP)), h('li', {}, 'Come back here and check the connection.')),
     h('button.btn.main', { onclick: guard(async () => { await call('ping'); await ask({ type: 'flush' }); await start(); }) }, 'Check connection'),
-    outbox.length ? h('p.soft', { style: 'margin-top:16px' }, `${plural(outbox.length, 'tab')} waiting in Chrome. They move into your library as soon as the helper is connected.`) : null));
+    outbox.length ? h('p.soft', { style: 'margin-top:16px' }, `${plural(outbox.length, 'tab')} waiting in your browser. They move into your library as soon as the helper is connected.`) : null));
 }
 $('nav-settings').onclick = async () => {
   const d = $('settings'), now = await settings();
@@ -321,10 +321,10 @@ $('nav-settings').onclick = async () => {
   d.replaceChildren(h('div.head', {}, h('h2', {}, 'Settings'), h('button.btn.icon', { 'aria-label': 'Close', onclick: () => d.close() }, icon('close'))),
     toggle('images', 'Keep images offline', 'Up to 24 per page, so they survive if the site goes away.'), toggle('shots', 'Take a screenshot', 'Of the visible part of the tab you are on.'), toggle('safety', 'Tab history', 'Note which tabs are open every five minutes.'), toggle('recap', 'Weekly recap', 'A notification on Monday morning.'),
     h('h3', {}, 'Bookmarks'), h('div.line', {}, h('button.btn', { onclick: importBookmarks }, 'Import from this browser')),
-    h('h3', {}, 'Chat with your saves'), h('p.soft', {}, 'Run this once in the savy folder, then ask Claude Code about anything you saved.'), command(SETUP),
-    h('h3', {}, 'Search from the address bar'), h('p.soft', {}, 'Type savy, press Tab, then type what you remember.'),
+    h('h3', {}, 'Chat with your saves'), h('p.soft', {}, 'Run this once in a terminal, restart your AI app, then ask it about anything you saved.'), command(SETUP),
+    h('h3', {}, 'Search from the address bar'), h('p.soft', {}, `Type savy, press ${firefox ? 'Space' : 'Tab'}, then type what you remember.`),
     h('h3', {}, 'Your data'), h('p.soft', {}, info ? `Everything is in ${info.home}` : 'The helper is not connected yet.'),
-    h('div.line', {}, h('button.btn', { onclick: save('md', 'md') }, 'Export Markdown'), h('button.btn', { onclick: save('json', 'json') }, 'Export JSON'), h('button.btn', { onclick: () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) }, 'Change shortcuts')));
+    h('div.line', {}, h('button.btn', { onclick: save('md', 'md') }, 'Export Markdown'), h('button.btn', { onclick: save('json', 'json') }, 'Export JSON'), h('button.btn', { onclick: () => firefox ? chrome.commands.openShortcutSettings() : chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) }, 'Change shortcuts')));
   d.showModal();
 };
 $('nav-saves').onclick = () => { $('q').value = ''; go({ query: '' }); };

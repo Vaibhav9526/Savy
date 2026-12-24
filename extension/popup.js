@@ -41,7 +41,7 @@ async function save(ids, options = {}) {
     const { results, closed } = await ask({ type: 'save', ids, options });
     const failed = results.filter(r => r.error), queued = results.some(r => r.queued), links = results.filter(r => r.partial && !r.queued).length;
     if (failed.length) say(`${plural(failed.length, 'tab')} could not be saved: ${failed[0].error}`, true);
-    else if (queued) say('Kept in Chrome for now. Open the library to finish setup.');
+    else if (queued) say('Kept in your browser for now. Open the library to finish setup.');
     else if (ids.length > 1) say(`${plural(results.length, 'tab')} saved${closed ? `, ${closed} closed` : ''}.${links ? ` ${links} as links only, because those pages cannot be read.` : ''}`);
     else say(links ? "Link saved. This page does not let extensions read it." : `Filed under ${results[0].save.category}.`);
     face(failed.length ? 'sad' : queued ? 'sleep' : 'happy');
@@ -88,5 +88,5 @@ try {
   await list();
 } catch {
   online = false; $('find').hidden = true; $('count').textContent = 'Setup not finished';
-  if (tab && savable(tab)) say('Savy’s helper is not connected yet. Tabs you save now wait in Chrome until it is.');
+  if (tab && savable(tab)) say('Savy’s helper is not connected yet. Tabs you save now wait in your browser until it is.');
 }

@@ -122,13 +122,13 @@ const tools = {
     },
   },
   savy_save: {
-    description: 'Save web links to the library. The user\'s browser opens each one in the background and stores the full page, usually within a minute or two while Chrome is running. Only use links the user asked to save.',
+    description: 'Save web links to the library. The user\'s browser opens each one in the background and stores the full page, usually within a minute or two while the browser is running. Only use links the user asked to save.',
     annotations: { title: 'Save links', readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     properties: { urls: { type: 'array', items: { type: 'string' }, description: 'Up to 20 public http(s) links' }, note: str('Why it was saved'), collection: str('Put them in this collection. Created if new.'), tags: { type: 'array', items: { type: 'string' }, description: 'Tags to add' } }, required: ['urls'],
     run(a) {
       if (!a.urls.length || a.urls.length > 20) throw new Error('Pass 1 to 20 links');
       const { urls, ...extra } = a, list = db.saveFromChat(urls, extra);
-      return `Queued ${list.length}. Chrome will read ${list.length === 1 ? 'it' : 'them'} within a minute or two if it is running:\n${list.map(u => `- ${u}`).join('\n')}`;
+      return `Queued ${list.length}. The browser will read ${list.length === 1 ? 'it' : 'them'} within a minute or two if it is running:\n${list.map(u => `- ${u}`).join('\n')}`;
     },
   },
   savy_collections: {
