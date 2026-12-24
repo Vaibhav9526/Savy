@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Savy",
+  "version": "1.2.0",
+  "description": "Save tabs with everything in them. Search them, or chat with them.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAprktxV450WsWJZvtJtOSWEA90v1PW98ohyeSQC5GilaXROgUYIuXdoX0NJOleuGGaZdtTIOM9BonWmzb/dSfHMqvNnXcFvW5euQ+aQqB4XSAWT2L23onAhG5RomDhtAC5iRbEVn0GDHYwBsWXsBM3GJSQzK6RlohvLaoQS0uE0Zv9phugwpgq2a14TRCDO8vEtPFQSTgX0+4fdX9U9dd8YJgstUUDfVAE85rWJ4z6SMsU4Z+bAuSMpUYwKXe9pHaP7BcLnKHhn8efCcWWejgra3sY2Daj1m0FuTqNj/nQD2WHAwBDrZLG/SzHtLU3tCqobhFfBYCcetrNvY16bw/OQIDAQAB",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Savy",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "contextMenus",
+    "alarms",
+    "notifications",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "omnibox": {
+    "keyword": "savy"
+  },
+  "commands": {
+    "save-tab": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Save this tab"
+    },
+    "save-close": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Save this tab and close it"
+    },
+    "open-library": {
+      "suggested_key": {
+        "default": "Alt+L"
+      },
+      "description": "Open the library"
+    }
+  },
+  "optional_permissions": [
+    "bookmarks"
+  ]
+}

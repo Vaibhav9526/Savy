@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Savy</title><link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="library.css">
+<aside id="side">
+  <div class="brand"><img src="icons/128.png" alt=""><b>savy</b></div>
+  <nav aria-label="Main">
+    <button id="nav-saves">Library</button><button id="nav-collections">Collections</button><button id="nav-recap">Recap</button><button id="nav-history">Tab history</button><button id="nav-settings">Settings</button>
+  </nav>
+  <div id="folders" role="group" aria-label="Categories"></div>
+  <button id="bot" aria-label="Say hi to Savy"><img src="img/mascot.png" alt=""><span id="line" aria-live="polite"></span></button>
+</aside>
+<div id="page">
+  <header><form id="find" role="search"><span id="glass"></span><input id="q" type="search" placeholder="Search by words, or roughly what it was about" aria-label="Search saved tabs" autocomplete="off" spellcheck="false"><kbd>/</kbd></form></header>
+  <main id="sheet"></main>
+</div>
+<dialog id="panel" aria-label="Saved tab"></dialog>
+<dialog id="settings" class="modal" aria-label="Settings"></dialog>
+<dialog id="modal" class="modal"></dialog>
+<div id="picked" role="toolbar" aria-label="Selected tabs" hidden></div>
+<div id="snack" role="status" hidden></div>
+<script type="module" src="library.js"></script></html>

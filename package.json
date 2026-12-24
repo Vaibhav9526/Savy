@@ -1,0 +1,12 @@
+{
+  "name": "savy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Save tabs with everything in them. Search them, or chat with them over MCP.",
+  "type": "module",
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "setup": "node install.js",
+    "test": "node --test test/*.test.js"
+  }
+}

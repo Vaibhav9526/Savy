@@ -1,0 +1,29 @@
+body { width: 368px; }
+header { background: var(--sky); color: var(--ink); display: flex; justify-content: space-between; gap: 12px; padding: 18px 16px 0 18px; height: 124px; overflow: hidden; }
+header div { min-width: 0; padding-top: 2px; }
+h1 { font-size: 16px; letter-spacing: -.045em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+#where { margin-top: 6px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bot { height: 142px; width: 112px; object-fit: contain; object-position: top; flex: none; }
+main { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#action { display: flex; gap: 8px; letter-spacing: -.03em; }
+#action .main { flex: 1; min-height: 48px; font-size: 14.5px; }
+#action .btn { min-height: 48px; }
+#more { display: flex; gap: 8px; }
+#more:empty { display: none; }
+#more .btn { flex: 1; letter-spacing: -.03em; font-size: 13px; padding: 0 10px; }
+#status { font-size: 13px; }
+#status.bad { color: var(--alarm); }
+#details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#details textarea { grid-column: 1 / -1; }
+#results { list-style: none; margin: 0 -8px; }
+#results button { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px;  text-align: left; }
+#results button:hover { background: var(--raise); }
+#results b { font-weight: 500; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#results small { font-size: 12.5px; color: var(--soft); flex: none; }
+#results p { padding: 8px; color: var(--soft); }
+footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--rule); padding: 10px 16px; font-size: 13px; }
+footer button { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 28px; }
+@media (prefers-reduced-motion: no-preference) {
+  #bot.happy { animation: hop .5s cubic-bezier(.3, .7, .4, 1); }
+  @keyframes hop { 35% { transform: translateY(-14px) rotate(-5deg); } 70% { transform: translateY(2px); } }
+}

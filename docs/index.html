@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savy: close the tab, keep everything in it</title>
+<meta name="description" content="A browser extension that saves the whole page, sorts it, and lets you search it or ask your AI chat about it. Everything stays on your computer.">
+<meta property="og:title" content="Savy"><meta property="og:description" content="Close the tab. Keep everything in it."><meta property="og:image" content="img/banner.png">
+<link rel="icon" href="img/icon.png"><link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><img src="img/icon.png" alt="">savy</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#chat">Chat</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav>
+  <a class="btn line" href="https://github.com/Vaibhav9526/Savy">GitHub</a><a class="btn solid" href="#install">Get Savy</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1>Close the tab.<br>Keep everything in it.</h1>
+  <p>Savy saves the whole page, files it, and finds it again when you half remember it.</p>
+  <div class="cta"><a class="btn solid big" href="#install">Get Savy</a><a class="btn line big" href="#chat">See it in chat</a></div>
+  <figure class="flow" aria-label="Open tabs flow into Savy, which files them in a library that your AI chat can read">
+    <svg id="flow" viewBox="0 0 1360 400" aria-hidden="true"><g id="wires"></g><g id="cells"></g><g id="tabs"></g></svg>
+    <button id="bot" aria-label="Poke Savy"><img src="img/moods/mascot.webp" alt=""></button>
+    <p id="said" aria-live="off">Feed me a tab.</p>
+    <span class="tag" style="left:7%">Open tabs</span><span class="tag" style="left:41%">Savy</span><span class="tag wide" style="left:68%">Library</span><span class="tag wide" style="left:93%">Your chat</span>
+  </figure>
+</section>
+
+<section class="wrap" id="features">
+  <h2>A bookmark remembers the address.<br>Savy remembers the page.</h2>
+  <div class="three">
+    <article>
+      <div class="stage"><div class="win" id="demo">
+        <div class="bar"><i></i>Search</div>
+        <div class="ask" role="group" aria-label="Try a search"></div>
+        <div class="found" aria-live="polite"></div>
+      </div></div>
+      <h3>Search by what you half remember</h3>
+      <p>Exact words first, typos forgiven, then pages that are close in meaning. Pick a search above to try it.</p>
+    </article>
+    <article>
+      <div class="stage"><div class="win">
+        <div class="bar"><i></i>But what is a neural network?</div>
+        <dl class="script"><dt>0:04</dt><dd>This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels…</dd><dt>0:37</dt><dd>But something in that crazy-smart visual cortex of yours resolves these as representing the same idea…</dd><dt>1:07</dt><dd>Unless you've been living under a rock…</dd></dl>
+      </div></div>
+      <h3>Videos you can read</h3>
+      <p>YouTube transcripts are saved with the video. Search what was said, then jump to that second.</p>
+    </article>
+    <article>
+      <div class="stage"><div class="win">
+        <div class="bar"><i></i>Watched pages</div>
+        <ul class="watch"><li><b>Desk lamp</b><em>49 to 39 EUR</em></li><li><b>Engineer job</b><em>Link moved</em></li><li><b>Concert tickets</b><em>Sold out</em></li><li><b>Release notes</b><span>No change</span></li></ul>
+      </div></div>
+      <h3>Pages that tell you when they change</h3>
+      <p>Savy rechecks the pages you watch every day and speaks up about price, stock and wording.</p>
+    </article>
+  </div>
+  <div class="more">
+    <div><h3>The whole page</h3><p>Text, images, links, PDFs, prices and ingredients. Images are kept offline.</p></div>
+    <div><h3>Sorted for you</h3><p>Category, tags and a summary. Correct it once and Savy remembers that site.</p></div>
+    <div><h3>Collections</h3><p>Group a trip, a purchase or some research, then ask about all of it at once.</p></div>
+    <div><h3>Whole windows</h3><p>Save every open tab, close them, and bring them all back later.</p></div>
+    <div><h3>Tab history</h3><p>A note of what was open, every five minutes. Crashes stop being a tragedy.</p></div>
+    <div><h3>Bookmarks, revived</h3><p>Import the ones you have. Savy reads each page so you can search inside.</p></div>
+  </div>
+</section>
+
+<section class="shot"><div class="wrap"><img src="img/app.png" width="2720" height="1720" alt="The Savy library: a sidebar with categories, and saved pages in a grid" loading="lazy"></div></section>
+
+<section class="dark" id="chat"><div class="wrap split">
+  <div>
+    <h2>Your chat has read your tabs.</h2>
+    <p>Savy is an MCP server. Claude Code, Codex and other MCP clients can search your library, read any page in it, look at the images and compare a whole collection.</p>
+    <p>It can save links and tidy up for you as well. It cannot delete anything.</p>
+  </div>
+  <div class="talk">
+    <p class="me">That neural network video I saved. How big were the images it used?</p>
+    <p class="tool">savy_search <span>neural network has:video</span></p>
+    <p class="tool">savy_read <span>#1, transcript</span></p>
+    <p class="ai">28 by 28 pixels. It comes up at 0:04, where the 3 is described as “rendered at an extremely low resolution of 28x28 pixels”.</p>
+    <img src="img/moods/reading.webp" alt="Savy, reading a book">
+  </div>
+</div></section>
+
+<section class="wrap" id="faces">
+  <h2>Meet Savy. Says little, means it.</h2>
+  <ul class="faces">
+    <li><img src="img/moods/happy.webp" alt=""><b>“Filed.”</b><span>You saved a tab</span></li>
+    <li><img src="img/moods/love.webp" alt=""><b>“Good taste.”</b><span>You starred one</span></li>
+    <li><img src="img/moods/thinking.webp" alt=""><b>“Not exact. Close, though.”</b><span>A rough search</span></li>
+    <li><img src="img/moods/reading.webp" alt=""><b>“Reading 40 pages. Carry on.”</b><span>Importing bookmarks</span></li>
+    <li><img src="img/moods/shocked.webp" alt=""><b>“2 pages changed. Look.”</b><span>A watched page moved</span></li>
+    <li><img src="img/moods/cool.webp" alt=""><b>“Your week. I took notes.”</b><span>Monday recap</span></li>
+    <li><img src="img/moods/sad.webp" alt=""><b>“Gone. You have 30 days.”</b><span>You binned a tab</span></li>
+    <li><img src="img/moods/wave.webp" alt=""><b>“Hi. One step left.”</b><span>First run</span></li>
+  </ul>
+</section>
+
+<section class="wrap" id="privacy">
+  <h2>No account. No server. No key.</h2>
+  <ol class="path"><li><b>Chrome</b><span>Reads the page you save</span></li><li><b>Savy's helper</b><span>Sorts it on your computer</span></li><li><b>~/.savy</b><span>One folder that is yours</span></li><li><b>Your chat</b><span>Reads it when you ask</span></li></ol>
+  <p class="note">Nothing is uploaded when you save or search. When you ask your chat about a page, the parts it reads go to your AI provider, like anything else you type there.</p>
+</section>
+
+<section class="get" id="install"><div class="wrap split">
+  <div><h2>Three steps, then forget about it.</h2><p>Needs Node 22.16 or newer, on macOS or Linux, with Chrome, Edge, Brave, Arc, Vivaldi or Chromium.</p><img src="img/moods/wave.webp" alt="Savy waving"></div>
+  <ol>
+    <li><h3>Get it and connect it</h3><button class="cmd" data-copy="git clone https://github.com/Vaibhav9526/Savy.git && cd Savy && node install.js --claude"><code>git clone https://github.com/Vaibhav9526/Savy.git
+cd Savy
+node install.js --claude</code><span>Copy</span></button><p>Use <code>--codex</code> for Codex.</p></li>
+    <li><h3>Load the extension</h3><p>Open <code>chrome://extensions</code>, turn on Developer mode, choose Load unpacked and pick the <code>extension</code> folder.</p></li>
+    <li><h3>Save a tab</h3><p>Press <kbd>Alt</kbd> <kbd>S</kbd>. Restart your chat once so it finds Savy.</p></li>
+  </ol>
+</div></section>
+
+<section class="wrap" id="faq">
+  <h2>Questions</h2>
+  <details><summary>Do I need an API key?</summary><p>No. Sorting and search run on your computer. Chat uses the app you already have.</p></details>
+  <details><summary>Does Savy close my tabs?</summary><p>Only when you ask, and only once the page is safely on disk. If a page could not be read, its tab stays open.</p></details>
+  <details><summary>What happens if the site goes away?</summary><p>You keep the text and the images Savy stored, up to 24 per page. If a page later turns into a login wall, your good copy stays.</p></details>
+  <details><summary>What can it not do?</summary><p>It does not download video files, it cannot read text a page has not loaded yet, and some sites block it with a bot check. Windows is not supported yet.</p></details>
+  <details><summary>Is it in the Chrome Web Store?</summary><p>Not yet. For now you load it from the folder.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top"><img src="img/icon.png" alt="">savy</a><a href="https://github.com/Vaibhav9526/Savy">GitHub</a><a href="#install">Get Savy</a><img class="nap" src="img/moods/sleep.webp" alt="Savy asleep, hugging a tab"></div></footer>
+<script src="main.js"></script>
+</body></html>
